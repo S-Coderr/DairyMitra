@@ -1,7 +1,8 @@
 package com.dairy.service;
 
 import com.dairy.dto.request.*;
-import com.dairy.dto.response.LoginResponse;
+import com.dairy.dto.response.*;
+import java.util.stream.Collectors;
 import com.dairy.entity.*;
 import com.dairy.exception.AppException;
 import com.dairy.repository.*;
@@ -320,5 +321,17 @@ public class AuthService {
 
     public List<DairyOwner> getDairiesByCity(Integer companyId, String city) {
         return ownerRepo.findByCompanyIdAndCityAndIsActiveTrue(companyId, city);
+    }
+
+    public List<DairyResponseDTO> getDairiesByCompany(Integer companyId) {
+        return ownerRepo.findByCompanyIdAndIsActiveTrue(companyId)
+                .stream()
+                .map(o -> new DairyResponseDTO(
+                        o.getId(),
+                        o.getName(),
+                        o.getDairyName(),
+                        o.getAdmin() != null ? o.getAdmin().getId() : null
+                ))
+                .collect(Collectors.toList());
     }
 }

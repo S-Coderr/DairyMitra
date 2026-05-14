@@ -81,4 +81,14 @@ public class AuthController {
         var dairies = authService.getDairiesByCity(id, city);
         return ResponseEntity.ok(ApiResponse.ok("Success", dairies));
     }
+
+    /**
+     * GET /api/auth/companies/{id}/dairies
+     * All dairy owners in a company (regardless of city)
+     */
+    @GetMapping("/companies/{id}/dairies")
+    public ResponseEntity<ApiResponse<Object>> getDairiesByCompany(@PathVariable Integer id) {
+        var dairies = authService.getDairiesByCompany(id);
+        return ResponseEntity.ok(ApiResponse.ok("Success", dairies));
+    }
 }
