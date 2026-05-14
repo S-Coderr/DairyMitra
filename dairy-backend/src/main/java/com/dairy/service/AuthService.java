@@ -323,6 +323,7 @@ public class AuthService {
         return ownerRepo.findByCompanyIdAndCityAndIsActiveTrue(companyId, city);
     }
 
+    @Transactional(readOnly = true)
     public List<DairyResponseDTO> getDairiesByCompany(Integer companyId) {
         return ownerRepo.findByCompanyIdAndIsActiveTrue(companyId)
                 .stream()
