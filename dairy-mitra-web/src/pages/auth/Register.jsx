@@ -33,7 +33,7 @@ export default function Register() {
     const fetchCompanies = async () => {
       try {
         const res = await authApi.getCompanies();
-        setCompanies(res.data?.data || []);
+        setCompanies(res.data.data || []);
       } catch (err) {
         console.error('Failed to fetch companies', err);
       }
@@ -47,12 +47,14 @@ export default function Register() {
       const fetchCities = async () => {
         try {
           const res = await authApi.getCities(formData.companyId);
-          setCities(res.data?.data || []);
+          // Backend returns plain array as per user requirement
+          setCities(res.data.data || []);
           // Reset dependent fields
           setFormData(prev => ({ ...prev, city: '', ownerId: '' }));
           setDairies([]);
         } catch (err) {
           console.error('Failed to fetch cities', err);
+          toast.error('Failed to load cities');
         }
       };
       fetchCities();
@@ -61,23 +63,25 @@ export default function Register() {
     }
   }, [formData.companyId]);
 
-  // Fetch Dairies when Company changes (for Farmer)
+  // Fetch Dairies when Company and City changes (for Farmer)
   useEffect(() => {
-    if (role === 'FARMER' && formData.companyId) {
+    if (role === 'FARMER' && formData.companyId && formData.city) {
       const fetchDairies = async () => {
         try {
-          const res = await authApi.getDairiesByCompany(formData.companyId);
-          setDairies(res.data?.data || []);
+          const res = await authApi.getDairies(formData.companyId, formData.city);
+          // Backend returns plain array as per user requirement
+          setDairies(res.data.data || []);
           setFormData(prev => ({ ...prev, ownerId: '' }));
         } catch (err) {
           console.error('Failed to fetch dairies', err);
+          toast.error('Failed to load dairy owners');
         }
       };
       fetchDairies();
-    } else if (role !== 'FARMER') {
+    } else if (role !== 'FARMER' || !formData.city) {
       setDairies([]);
     }
-  }, [formData.companyId, role]);
+  }, [formData.companyId, formData.city, role]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -126,9 +130,9 @@ export default function Register() {
           companyId: formData.companyId ? parseInt(formData.companyId) : null
         };
       }
-      
+
       await authApi.register(payload);
-      
+
       toast.success('Registration successful!');
       navigate('/login');
     } catch (error) {
@@ -141,12 +145,12 @@ export default function Register() {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row font-body relative overflow-hidden bg-slate-900">
-      
+
       {/* PREMIUM 3D BACKGROUND IMAGE */}
       <div className="fixed inset-0 z-0">
-        <img 
-          src="/dairy_farm_bg.png" 
-          alt="Dairy Farm" 
+        <img
+          src="/dairy_farm_bg.png"
+          alt="Dairy Farm"
           className="w-full h-full object-cover opacity-50 scale-105 animate-slow-float"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/60 via-slate-900/40 to-purple-900/60 backdrop-blur-[2px]"></div>
@@ -156,14 +160,14 @@ export default function Register() {
       <div className="hidden md:flex md:w-5/12 text-white flex-col justify-between items-start p-12 relative z-10 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute top-1/4 -right-24 w-96 h-96 rounded-full bg-brand-400 opacity-20 blur-[120px] animate-pulse"></div>
-          <div className="absolute bottom-1/4 -left-24 w-80 h-80 rounded-full bg-indigo-500 opacity-20 blur-[120px] animate-pulse" style={{animationDelay: '1s'}}></div>
+          <div className="absolute bottom-1/4 -left-24 w-80 h-80 rounded-full bg-indigo-500 opacity-20 blur-[120px] animate-pulse" style={{ animationDelay: '1s' }}></div>
         </div>
 
         <div className="relative z-10 w-full max-w-sm">
           <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-8 border border-white/20 shadow-xl">
-             <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
-                <img src="/dairy_logo.png" alt="Logo" className="w-6 h-6 object-contain" />
-             </div>
+            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+              <img src="/dairy_logo.png" alt="Logo" className="w-6 h-6 object-contain" />
+            </div>
           </div>
           <h1 className="text-5xl font-display font-extrabold mb-6 leading-tight tracking-tight drop-shadow-lg">
             Join the <br />
@@ -184,21 +188,21 @@ export default function Register() {
           </div>
 
           <div className="flex gap-2 mb-8 bg-gray-100 p-1 rounded-xl">
-            <button 
+            <button
               type="button"
               className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${role === 'DAIRY_OWNER' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
               onClick={() => setRole('DAIRY_OWNER')}
             >
               Dairy Owner
             </button>
-            <button 
+            <button
               type="button"
               className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${role === 'FARMER' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
               onClick={() => setRole('FARMER')}
             >
               Farmer
             </button>
-            <button 
+            <button
               type="button"
               className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${role === 'DAIRY_COMPANY_ADMIN' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
               onClick={() => setRole('DAIRY_COMPANY_ADMIN')}
@@ -263,10 +267,10 @@ export default function Register() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
                     <Building className="h-5 w-5" />
                   </div>
-                  <select 
-                    name="companyId" 
-                    required 
-                    value={formData.companyId} 
+                  <select
+                    name="companyId"
+                    required
+                    value={formData.companyId}
                     onChange={handleChange}
                     className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
                   >
@@ -298,10 +302,10 @@ export default function Register() {
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
                       <MapPin className="h-5 w-5" />
                     </div>
-                    <select 
-                      name="city" 
-                      required 
-                      value={formData.city} 
+                    <select
+                      name="city"
+                      required
+                      value={formData.city}
                       onChange={handleChange}
                       className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
                     >
@@ -322,24 +326,24 @@ export default function Register() {
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
                     <User className="h-5 w-5" />
                   </div>
-                  <select 
-                    name="ownerId" 
-                    required 
-                    value={formData.ownerId} 
+                  <select
+                    name="ownerId"
+                    required
+                    value={formData.ownerId}
                     onChange={(e) => {
                       const val = e.target.value;
                       const selectedDairy = dairies.find(d => d.id === parseInt(val));
-                      setFormData(prev => ({ 
-                        ...prev, 
-                        ownerId: val, 
-                        adminId: selectedDairy ? selectedDairy.adminId : '' 
+                      setFormData(prev => ({
+                        ...prev,
+                        ownerId: val,
+                        adminId: selectedDairy ? selectedDairy.adminId : ''
                       }));
                     }}
                     className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
                   >
                     <option value="">Choose Dairy</option>
                     {dairies.map(d => (
-                      <option key={d.id} value={d.id}>{d.dairyName} ({d.name})</option>
+                      <option key={d.id} value={d.id}>{d.name}</option>
                     ))}
                   </select>
                 </div>
