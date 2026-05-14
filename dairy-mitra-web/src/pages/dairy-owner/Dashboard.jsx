@@ -144,14 +144,16 @@ export default function DairyOwnerDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {statCards.map((stat, index) => {
           const Icon = stat.icon;
-          return (
-            <div key={index} className="bg-white  rounded-2xl p-6 shadow-sm border border-gray-100  relative overflow-hidden group hover:shadow-md transition-all">
-              <div className="absolute -right-6 -top-6 bg-gray-50  w-24 h-24 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
+          const isFarmersCard = stat.title === 'Total Farmers';
+          
+          const CardContent = (
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative overflow-hidden group hover:shadow-md transition-all h-full">
+              <div className="absolute -right-6 -top-6 bg-gray-50 w-24 h-24 rounded-full transition-transform group-hover:scale-150 duration-500"></div>
               <div className="relative z-10 flex items-start justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-gray-500  uppercase tracking-wider">{stat.title}</p>
-                  <h3 className="text-3xl font-extrabold text-gray-900  mt-2 mb-1">{stat.value}</h3>
-                  <p className={`text-xs font-medium ${stat.color.includes('yellow') ? 'text-yellow-600 ' : 'text-green-600 '}`}>
+                  <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider">{stat.title}</p>
+                  <h3 className="text-3xl font-extrabold text-gray-900 mt-2 mb-1">{stat.value}</h3>
+                  <p className={`text-xs font-medium ${stat.color.includes('yellow') ? 'text-yellow-600' : 'text-green-600'}`}>
                     {stat.trend}
                   </p>
                 </div>
@@ -159,6 +161,20 @@ export default function DairyOwnerDashboard() {
                   <Icon className="h-6 w-6" />
                 </div>
               </div>
+            </div>
+          );
+
+          if (isFarmersCard) {
+            return (
+              <Link key={index} to="/owner/farmers" className="block transform hover:-translate-y-1 transition-transform">
+                {CardContent}
+              </Link>
+            );
+          }
+
+          return (
+            <div key={index}>
+              {CardContent}
             </div>
           )
         })}

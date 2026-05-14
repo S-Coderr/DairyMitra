@@ -7,7 +7,7 @@ import { IndianRupee, Upload, Image as ImageIcon, Calendar, User } from 'lucide-
 export default function Payments() {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   // Payment Form State
   const [farmerId, setFarmerId] = useState('');
   const [amount, setAmount] = useState('');
@@ -70,14 +70,14 @@ export default function Payments() {
 
       await ownerApi.addFarmerPayment(formData);
       toast.success('Payment recorded successfully');
-      
+
       // Reset form
       setFarmerId('');
       setAmount('');
       setPaymentMode('cash');
       setProofFile(null);
       document.getElementById('proof-upload').value = '';
-      
+
       // Refresh list
       fetchPayments();
     } catch (err) {
@@ -100,14 +100,14 @@ export default function Payments() {
           <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
             <IndianRupee size={20} className="text-brand-500" /> Record New Payment
           </h3>
-          
+
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
                 <User size={16} className="text-slate-400" /> Select Farmer <span className="text-red-500">*</span>
               </label>
-              <select 
-                value={farmerId} 
+              <select
+                value={farmerId}
                 onChange={e => setFarmerId(e.target.value)}
                 required
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none"
@@ -123,8 +123,8 @@ export default function Payments() {
               <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
                 <IndianRupee size={16} className="text-slate-400" /> Amount (₹) <span className="text-red-500">*</span>
               </label>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 min="1"
                 step="0.01"
                 value={amount}
@@ -139,8 +139,8 @@ export default function Payments() {
               <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
                 Mode of Payment <span className="text-red-500">*</span>
               </label>
-              <select 
-                value={paymentMode} 
+              <select
+                value={paymentMode}
                 onChange={e => setPaymentMode(e.target.value)}
                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none"
               >
@@ -155,8 +155,8 @@ export default function Payments() {
                 <ImageIcon size={16} className="text-slate-400" /> Payment Proof (Optional)
               </label>
               <div className="relative border-2 border-dashed border-slate-300 rounded-2xl p-4 hover:bg-slate-50 transition-colors text-center cursor-pointer">
-                <input 
-                  type="file" 
+                <input
+                  type="file"
                   id="proof-upload"
                   accept="image/*"
                   onChange={handleFileChange}
@@ -171,8 +171,8 @@ export default function Payments() {
               </div>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={isSubmitting || !farmerId || !amount}
               className="w-full mt-4 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 text-white font-bold rounded-2xl shadow-lg shadow-brand-500/30 transition-all flex justify-center items-center gap-2"
             >
@@ -186,7 +186,7 @@ export default function Payments() {
           <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
             <Calendar size={20} className="text-slate-400" /> Payment History
           </h3>
-          
+
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -216,7 +216,7 @@ export default function Payments() {
                       <td className="py-3 px-4 text-right font-bold text-emerald-600">₹{payment.amount.toFixed(2)}</td>
                       <td className="py-3 px-4 text-center">
                         {payment.proofUrl ? (
-                          <a href={`http://localhost:8080/uploads/${payment.proofUrl}`} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline text-sm font-medium">View</a>
+                          <a href={`${import.meta.env.VITE_API_BASE_URL.replace('/api', '')}/uploads/${payment.proofUrl}`} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline text-sm font-medium">View</a>
                         ) : (
                           <span className="text-slate-400 text-sm">-</span>
                         )}

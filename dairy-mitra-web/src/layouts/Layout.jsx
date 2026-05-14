@@ -26,6 +26,7 @@ const MENU_ITEMS = {
   ],
   DAIRY_OWNER: [
     { name: 'Dashboard', path: '/owner', icon: LayoutDashboard },
+    { name: 'Farmers', path: '/owner/farmers', icon: Users },
     { name: 'Add Collection', path: '/owner/add-collection', icon: Droplet },
     { name: 'Approvals', path: '/owner/pending-farmers', icon: UserCheck },
     { name: 'Analytics', path: '/owner/reports', icon: PieChart },

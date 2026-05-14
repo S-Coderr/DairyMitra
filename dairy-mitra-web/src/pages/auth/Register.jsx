@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, Phone, MapPin, Building, Loader2, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -23,6 +23,61 @@ export default function Register() {
     securityQuestion: '',
     securityAnswer: '',
   });
+
+  const [companies, setCompanies] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [dairies, setDairies] = useState([]);
+
+  // Fetch Companies on Mount
+  useEffect(() => {
+    const fetchCompanies = async () => {
+      try {
+        const res = await authApi.getCompanies();
+        setCompanies(res.data?.data || []);
+      } catch (err) {
+        console.error('Failed to fetch companies', err);
+      }
+    };
+    fetchCompanies();
+  }, []);
+
+  // Fetch Cities when Company changes
+  useEffect(() => {
+    if (formData.companyId) {
+      const fetchCities = async () => {
+        try {
+          const res = await authApi.getCities(formData.companyId);
+          setCities(res.data?.data || []);
+          // Reset dependent fields
+          setFormData(prev => ({ ...prev, city: '', ownerId: '' }));
+          setDairies([]);
+        } catch (err) {
+          console.error('Failed to fetch cities', err);
+        }
+      };
+      fetchCities();
+    } else {
+      setCities([]);
+    }
+  }, [formData.companyId]);
+
+  // Fetch Dairies when Company changes (for Farmer)
+  useEffect(() => {
+    if (role === 'FARMER' && formData.companyId) {
+      const fetchDairies = async () => {
+        try {
+          const res = await authApi.getDairiesByCompany(formData.companyId);
+          setDairies(res.data?.data || []);
+          setFormData(prev => ({ ...prev, ownerId: '' }));
+        } catch (err) {
+          console.error('Failed to fetch dairies', err);
+        }
+      };
+      fetchDairies();
+    } else if (role !== 'FARMER') {
+      setDairies([]);
+    }
+  }, [formData.companyId, role]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -203,17 +258,27 @@ export default function Register() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-gray-700 block">Company ID</label>
+                <label className="text-sm font-semibold text-gray-700 block">Select Company</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
                     <Building className="h-5 w-5" />
                   </div>
-                  <input type="number" name="companyId" required placeholder="e.g. 1" value={formData.companyId} onChange={handleChange}
-                    className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
+                  <select 
+                    name="companyId" 
+                    required 
+                    value={formData.companyId} 
+                    onChange={handleChange}
+                    className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
+                  >
+                    <option value="">Choose Company</option>
+                    {companies.map(c => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
-              {(role === 'DAIRY_OWNER' || role === 'FARMER') && (
+              {role === 'DAIRY_OWNER' && (
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-gray-700 block">Admin ID</label>
                   <div className="relative group">
@@ -226,19 +291,60 @@ export default function Register() {
                 </div>
               )}
 
-              {role === 'FARMER' && (
+              {(role === 'FARMER' || role === 'DAIRY_OWNER') && (
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-gray-700 block">Owner ID</label>
+                  <label className="text-sm font-semibold text-gray-700 block">Select City</label>
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
-                      <User className="h-5 w-5" />
+                      <MapPin className="h-5 w-5" />
                     </div>
-                    <input type="number" name="ownerId" required placeholder="e.g. 1" value={formData.ownerId} onChange={handleChange}
-                      className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
+                    <select 
+                      name="city" 
+                      required 
+                      value={formData.city} 
+                      onChange={handleChange}
+                      className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
+                    >
+                      <option value="">Choose City</option>
+                      {cities.map((c, i) => (
+                        <option key={i} value={c.city}>{c.city}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               )}
             </div>
+
+            {role === 'FARMER' && (
+              <div className="space-y-1">
+                <label className="text-sm font-semibold text-gray-700 block">Select Dairy (Owner)</label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
+                    <User className="h-5 w-5" />
+                  </div>
+                  <select 
+                    name="ownerId" 
+                    required 
+                    value={formData.ownerId} 
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const selectedDairy = dairies.find(d => d.id === parseInt(val));
+                      setFormData(prev => ({ 
+                        ...prev, 
+                        ownerId: val, 
+                        adminId: selectedDairy ? selectedDairy.adminId : '' 
+                      }));
+                    }}
+                    className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all appearance-none"
+                  >
+                    <option value="">Choose Dairy</option>
+                    {dairies.map(d => (
+                      <option key={d.id} value={d.id}>{d.dairyName} ({d.name})</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1">
@@ -257,16 +363,18 @@ export default function Register() {
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-sm font-semibold text-gray-700 block">City</label>
-              <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
-                  <MapPin className="h-5 w-5" />
+            {role === 'DAIRY_COMPANY_ADMIN' && (
+              <div className="space-y-1">
+                <label className="text-sm font-semibold text-gray-700 block">City</label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-indigo-500">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <input type="text" name="city" required placeholder="Pune" value={formData.city} onChange={handleChange}
+                    className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
                 </div>
-                <input type="text" name="city" required placeholder="Pune" value={formData.city} onChange={handleChange}
-                  className="block w-full pl-10 pr-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
               </div>
-            </div>
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1">

@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { applyMockInterceptors } from './mockInterceptor'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://dairymitra-production.up.railway.app/api'
 
 const apiClient = axios.create({
   baseURL: BASE_URL,

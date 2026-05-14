@@ -66,79 +66,62 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex font-body relative overflow-hidden bg-slate-900">
+    <div className="min-h-screen font-body relative overflow-hidden flex items-center px-6 sm:px-12 lg:px-24 bg-white">
       
-      {/* PREMIUM 3D BACKGROUND IMAGE */}
+      {/* 1. CLEAN WHITE MINIMALIST BACKGROUND */}
       <div className="fixed inset-0 z-0">
         <img 
-          src="/dairy_farm_bg_v2.png" 
-          alt="Dairy Farm" 
-          className="w-full h-full object-cover opacity-60 scale-105 animate-slow-float"
+          src="/dairy_farm_bg_v6.png" 
+          alt="Dairy Background" 
+          className="w-full h-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/40 via-transparent to-teal-900/40 backdrop-blur-[2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-white via-white/70 to-transparent"></div>
       </div>
 
-      {/* ANIMATED MILK WAVES BACKGROUND */}
-      <div className="absolute bottom-0 left-0 w-full h-[30vh] z-10 overflow-hidden pointer-events-none">
-        <svg className="absolute bottom-0 w-[200%] h-full animate-wave-slow opacity-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-          <path fill="#e0f2fe" fillOpacity="1" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,170.7C1248,139,1344,85,1392,58.7L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-        </svg>
-      </div>
-
-      {/* LEFT PANEL - ILLUSTRATION & BRANDING */}
-      <div className="hidden lg:flex w-1/2 flex-col justify-between p-12 relative z-10">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md">
-              <Droplet className="text-brand-600" size={24} />
+      {/* 2. LEFT CONTENT - DARK TEXT & SMALLER 3D BOTTLE */}
+      <div className="hidden lg:flex w-1/2 flex-col justify-center relative z-10 py-12 animate-in slide-in-from-left-8 duration-1000">
+        <div className="mb-6">
+          <div className="flex items-center gap-4 mb-10">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl p-2 border border-slate-100">
+              <img src="/dairy_logo.png" alt="DairyMitra Logo" className="w-full h-full object-contain" />
             </div>
-            <h1 className="text-2xl font-display font-bold text-white tracking-tight">DairyMitra</h1>
+            <h1 className="text-2xl font-display font-bold text-slate-900 tracking-tight">DairyMitra</h1>
           </div>
-        </div>
 
-        <div className="flex-1 flex flex-col justify-center animate-in slide-in-from-left-8 duration-700 fade-in">
           <div className="max-w-md">
-            <h2 className="text-5xl font-display font-extrabold text-white leading-[1.1] mb-6 drop-shadow-md">
+            <h2 className="text-5xl font-display font-extrabold text-slate-900 leading-[1.1] mb-6">
               Smart dairy <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-300">management.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">management.</span>
             </h2>
-            <p className="text-lg text-slate-100 leading-relaxed font-medium drop-shadow-sm">
+            <p className="text-lg text-slate-600 leading-relaxed font-medium max-w-sm">
               Empowering farmers and dairy companies with transparent, real-time analytics and seamless payout processing.
             </p>
           </div>
+        </div>
 
-          {/* Floating UI Elements Illustration */}
-          <div className="mt-8 relative w-full h-80 flex items-center justify-center">
-            <img 
-              src="/dairy_3d_illustration_v7.png" 
-              alt="Dairy 3D Illustration" 
-              className="w-full h-full object-contain animate-float mix-blend-screen"
-            />
-          </div>
+        {/* SMALLER NATURAL 3D BOTTLE */}
+        <div className="relative w-full h-[350px] flex items-center justify-start -ml-12">
+          <img 
+            src="/dairy_3d_illustration_v10.png" 
+            alt="3D Illustration" 
+            className="h-full object-contain animate-slow-float mix-blend-multiply scale-100"
+          />
         </div>
       </div>
 
-      {/* RIGHT PANEL - LOGIN FORM */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative z-10">
-        <div className="w-full max-w-md animate-in slide-in-from-bottom-8 lg:slide-in-from-right-8 duration-700 fade-in">
-
-          {/* Mobile Logo */}
-          <div className="lg:hidden flex items-center gap-3 justify-center mb-10">
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg p-2">
-              <img src="/dairy_logo.png" alt="DairyMitra Logo" className="w-full h-full object-contain" />
-            </div>
-            <h1 className="text-3xl font-display font-bold text-slate-800 tracking-tight">DairyMitra</h1>
-          </div>
-
-          <div className="bg-white/70 backdrop-blur-xl rounded-[2rem] p-8 sm:p-10 shadow-2xl shadow-blue-500/10 border border-white">
+      {/* 3. RIGHT CONTENT - CENTERED-RIGHT LOGIN CARD */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center lg:justify-start relative z-20">
+        <div className="w-full max-w-md lg:ml-12 animate-in slide-in-from-right-12 duration-1000 ease-out">
+          
+          <div className="bg-white/90 backdrop-blur-3xl rounded-[2.5rem] p-8 sm:p-10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] border border-slate-100">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-display font-bold text-slate-900 mb-2">Welcome Back</h2>
-              <p className="text-slate-500 font-medium">Log in to access your dashboard</p>
+              <p className="text-slate-500 font-medium">Log in to your account</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-semibold text-slate-700 ml-1">Email or Phone</label>
+                <label className="text-sm font-bold text-slate-700 ml-1">Email or Phone</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
@@ -148,7 +131,7 @@ export default function Login() {
                     name="emailOrPhone"
                     value={formData.emailOrPhone}
                     onChange={handleChange}
-                    className="block w-full pl-11 pr-4 py-3.5 bg-white border border-slate-200 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium"
+                    className="block w-full pl-11 pr-4 py-4 bg-slate-50 border border-slate-200/60 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-500 transition-all font-semibold"
                     placeholder="Enter your email or phone"
                     required
                   />
@@ -157,8 +140,8 @@ export default function Login() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between ml-1">
-                  <label className="text-sm font-semibold text-slate-700">Password</label>
-                  <Link to="/forgot-password" className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+                  <label className="text-sm font-bold text-slate-700">Password</label>
+                  <Link to="/forgot-password" hidden className="text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors">
                     Forgot password?
                   </Link>
                 </div>
@@ -171,7 +154,7 @@ export default function Login() {
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
-                    className="block w-full pl-11 pr-4 py-3.5 bg-white border border-slate-200 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all font-medium"
+                    className="block w-full pl-11 pr-4 py-4 bg-slate-50 border border-slate-200/60 rounded-2xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-blue-500/5 focus:border-blue-500 transition-all font-semibold"
                     placeholder="••••••••"
                     required
                   />
@@ -181,12 +164,12 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center items-center gap-2 py-4 px-4 border border-transparent rounded-2xl shadow-lg shadow-blue-500/30 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:opacity-70 disabled:cursor-not-allowed transition-all hover:-translate-y-0.5 active:translate-y-0"
+                className="w-full flex justify-center items-center gap-2 py-4 px-4 border border-transparent rounded-2xl shadow-xl shadow-blue-500/20 text-lg font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:opacity-70 disabled:cursor-not-allowed transition-all hover:translate-y-[-2px] active:translate-y-0"
               >
                 {isLoading ? (
                   <>
                     <Loader2 className="animate-spin h-5 w-5" />
-                    Authenticating...
+                    Connecting...
                   </>
                 ) : (
                   <>
@@ -197,10 +180,10 @@ export default function Login() {
               </button>
             </form>
 
-            <div className="mt-8 text-center">
-              <p className="text-sm font-medium text-slate-500">
+            <div className="mt-10 text-center">
+              <p className="text-sm font-bold text-slate-500">
                 New to DairyMitra?{' '}
-                <Link to="/register" className="font-bold text-brand-600 hover:text-brand-800 transition-colors">
+                <Link to="/register" className="font-bold text-blue-600 hover:text-blue-800 transition-colors">
                   Create an account
                 </Link>
               </p>

@@ -27,6 +27,7 @@ import DairyOwnerPendingFarmers from '../pages/dairy-owner/PendingFarmers';
 import DairyOwnerAddCollection from '../pages/dairy-owner/AddCollection';
 import DairyOwnerReports from '../pages/dairy-owner/Reports';
 import DairyOwnerPayments from '../pages/dairy-owner/Payments';
+import DairyOwnerFarmers from '../pages/dairy-owner/Farmers';
 
 import FarmerDashboard from '../pages/farmer/Dashboard';
 import FarmerHistory from '../pages/farmer/History';
@@ -82,7 +83,7 @@ export default function AppRoutes() {
         <Route path="profile" element={<Placeholder title="Profile" />} />
         <Route path="add-collection" element={<DairyOwnerAddCollection />} />
         <Route path="pending-farmers" element={<DairyOwnerPendingFarmers />} />
-        <Route path="farmers" element={<Placeholder title="Farmer List" />} />
+        <Route path="farmers" element={<DairyOwnerFarmers />} />
         <Route path="farmers/:id" element={<Placeholder title="Farmer Detail" />} />
         <Route path="payments" element={<DairyOwnerPayments />} />
         <Route path="reports" element={<DairyOwnerReports />} />
